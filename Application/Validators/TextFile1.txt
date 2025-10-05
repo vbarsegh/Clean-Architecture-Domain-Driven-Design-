@@ -1,0 +1,10 @@
+﻿FluentValidation doesn’t automatically run on its own. You need to call it when you handle the request in your Presentation layer (e.g., in your API controllers). Let me explain clearly.
+Your Application layer has the validators for DTOs (ProductCreateDtoValidator, etc.).
+Your Presentation layer (Controllers) receives DTOs from the client.
+Before sending the DTO to the Service layer, you validate it using FluentValidation.
+
+Validators live in Application layer → decoupled from Presentation.
+Controllers or middleware call the validators before calling services.
+
+//inchu e kochvum FLUENT Validators`
+Because the library lets you express validation rules fluently using this chaining style, instead of writing imperative if-statements like:

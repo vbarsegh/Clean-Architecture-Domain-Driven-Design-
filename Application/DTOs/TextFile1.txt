@@ -1,0 +1,18 @@
+﻿Understand why DTOs are needed
+Purpose: DTOs are simple classes that carry only the data your API needs to send or receive.
+You never expose domain entities directly to the API, because:
+You want to protect business rules inside your domain.
+You might need different shapes of data for different endpoints (e.g., a list vs details).
+
+////////////For each DTO, create a class with public properties only — no logic.///////////////////
+
+“I have a DTOs folder to hold all data transfer objects. Inside it, I separate by entity: Products and Categories
+
+Create and Update DTOs only hold data needed for requests. Read DTOs contain what API returns, possibly including related entities in read form.
+
+////////////KAREVOR////////////////
+Plan usage:
+Input: Controllers will accept CreateDto or UpdateDto.
+Output: Controllers will return ReadDto.
+Service Layer: Services will map between DTOs and domain entities.
+Speech: “The controller never uses domain entities directly. It talks only via DTOs, mapping them to entities inside services.”
